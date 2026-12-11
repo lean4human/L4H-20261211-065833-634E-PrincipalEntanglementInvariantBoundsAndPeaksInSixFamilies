@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a tuple $p$ of initial dimensions. Write $(p,t)$ for the tuple obtained by appending the positive integer $t$ and $P$ for the product of the entries of $p$.",
+      "id": "family-parameters",
+      "lean_fragment": "    let product := fixedDimensions.prod\n    let principalValue (lastDim : ℕ) := principalMinimum (fixedDimensions ++ [lastDim])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a tuple of positive integer dimensions $D=(d_1,\\ldots,d_n)$, put $I_D=\\prod_{i=1}^n\\{1,\\ldots,d_i\\}$ and use tensor coordinates over $\\mathbb C$ in fixed local bases. For $x\\in I_D$, let $x[i\\leftarrow b]$ be $x$ with its coordinate at site $i$ replaced by $b$.",
+      "id": "complex-tensor-coordinates",
+      "lean_fragment": "    let Index := (i : Fin dimensions.length) → Fin (dimensions.get i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each coefficient array $v\\in\\mathbb C^{I_D}$, let $K_D(v)$ be the joint kernel consisting of all $w\\in\\mathbb C^{I_D}$ satisfying\n$$\n\\sum_{\\substack{x\\in I_D\\\\ x_i=a}} v_x w_{x[i\\leftarrow b]}=0\n\\qquad (1\\le i\\le n,\\quad 1\\le a,b\\le d_i).\n$$\nThese are bilinear contractions over the complement of each singleton site.",
+      "id": "principal-joint-kernel",
+      "lean_fragment": "    let Row := Σ i : Fin dimensions.length, Fin (dimensions.get i) × Fin (dimensions.get i)\n    let principalNullity (state : Index → ℂ) : ℕ :=\n      let contraction : (Index → ℂ) →ₗ[ℂ] (Row → ℂ) :=\n        LinearMap.pi fun row : Row =>\n          Finset.sum (Finset.univ : Finset Index) fun x =>\n            if x row.1 = row.2.1 then\n              state x • (LinearMap.proj (Function.update x row.1 row.2.2) :\n                (Index → ℂ) →ₗ[ℂ] ℂ)\n            else 0\n      Module.finrank ℂ (LinearMap.ker contraction)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The principal entanglement invariant of the system is its least possible joint nullity,\n$$\nN_D=\\min_{v\\in\\mathbb C^{I_D}}\\dim_{\\mathbb C}K_D(v).\n$$\nThis is the value of the principal invariant on the maximally entangled class, whose members minimize every invariant in the paper.",
+      "id": "minimum-complex-nullity",
+      "lean_fragment": "      Module.finrank ℂ (LinearMap.ker contraction)\n    sInf (Set.range principalNullity)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For each of the four-partite families with $p\\in\\{(2,2,2),(2,2,3),(2,2,4),(2,3,3)\\}$, the authors conjecture that for every integer $t\\ge 1$,\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 2\\le t\\le P-2 .\n  $$",
+      "id": "four-partite-range",
+      "lean_fragment": "  let familyClaim (fixedDimensions : List ℕ) (lower cutoff : ℕ) : Prop :=\n    let product := fixedDimensions.prod\n    let principalValue (lastDim : ℕ) := principalMinimum (fixedDimensions ++ [lastDim])\n    (∀ lastDim : ℕ, 1 ≤ lastDim → principalValue lastDim ≠ 0 →\n      lower ≤ lastDim ∧ lastDim ≤ product - cutoff) ∧\n    (∀ lastDim : ℕ, 1 ≤ lastDim → principalValue lastDim ≤ principalValue (product / 2))\n  familyClaim [2, 2, 2] 2 2 ∧\n  familyClaim [2, 2, 3] 2 2 ∧\n  familyClaim [2, 2, 4] 2 2 ∧\n  familyClaim [2, 3, 3] 2 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For each of the five-partite families with $p\\in\\{(2,2,2,2),(2,2,2,3)\\}$, the authors conjecture that for every integer $t\\ge 1$,\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 1\\le t\\le P-1 .\n  $$",
+      "id": "five-partite-range",
+      "lean_fragment": "  let familyClaim (fixedDimensions : List ℕ) (lower cutoff : ℕ) : Prop :=\n    let product := fixedDimensions.prod\n    let principalValue (lastDim : ℕ) := principalMinimum (fixedDimensions ++ [lastDim])\n    (∀ lastDim : ℕ, 1 ≤ lastDim → principalValue lastDim ≠ 0 →\n      lower ≤ lastDim ∧ lastDim ≤ product - cutoff) ∧\n    (∀ lastDim : ℕ, 1 ≤ lastDim → principalValue lastDim ≤ principalValue (product / 2))\n  familyClaim [2, 2, 2] 2 2 ∧\n  familyClaim [2, 2, 3] 2 2 ∧\n  familyClaim [2, 2, 4] 2 2 ∧\n  familyClaim [2, 3, 3] 2 2 ∧\n  familyClaim [2, 2, 2, 2] 1 1 ∧\n  familyClaim [2, 2, 2, 3] 1 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the six families, they also conjecture that the maximum over all positive integers $t$ is attained at $t=P/2$. All six products $P$ are even. Equivalently, the peak claim for each listed family is $N_{(p,t)}\\le N_{(p,P/2)}$ for every integer $t\\ge 1$.",
+      "id": "global-midpoint-maximum",
+      "lean_fragment": "    (∀ lastDim : ℕ, 1 ≤ lastDim → principalValue lastDim ≤ principalValue (product / 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-305d51e84ffd9ee295fe140f6d1319a8a942abff",
+  "reading": {
+    "en": {
+      "contribution": "The formalization defines the invariant through bilinear contractions and states the nonzero range and global midpoint maximum for each of the six specified families.",
+      "credit": "Roman V. Buniy, Robert P. Feger, and Thomas W. Kephart proposed these claims in their 2022 preprint. The paper cites earlier work by Buniy and Kephart for the algebraic entanglement invariants.",
+      "motivation": "The principal entanglement invariant measures the least dimension of a joint kernel associated with a multipartite complex tensor. The authors ask how varying the final subsystem dimension changes the possible locations of positive values and of a maximum.",
+      "statement": "Fix a tuple $p$ of initial dimensions. Write $(p,t)$ for the tuple obtained by appending the positive integer $t$ and $P$ for the product of the entries of $p$.\n\n- For each of the four-partite families with $p\\in\\{(2,2,2),(2,2,3),(2,2,4),(2,3,3)\\}$, the authors conjecture that for every integer $t\\ge 1$,\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 2\\le t\\le P-2 .\n  $$\n- For each of the five-partite families with $p\\in\\{(2,2,2,2),(2,2,2,3)\\}$, the authors conjecture that for every integer $t\\ge 1$,\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 1\\le t\\le P-1 .\n  $$\n\nFor each of the six families, they also conjecture that the maximum over all positive integers $t$ is attained at $t=P/2$. All six products $P$ are even. Equivalently, the peak claim for each listed family is $N_{(p,t)}\\le N_{(p,P/2)}$ for every integer $t\\ge 1$.",
+      "title": "Bounds and peaks of the principal entanglement invariant in six tensor families"
+    },
+    "zh": {
+      "contribution": "形式化用补集上的双线性缩并定义主纠缠不变量，并逐族陈述非零范围及在前置维数乘积的一半处达到全局最大值的猜想。",
+      "credit": "布尼伊、费格尔和凯法特在二〇二二年预印本中提出这六族的猜想。论文引用布尼伊与凯法特更早的工作来说明代数纠缠不变量的来源。",
+      "motivation": "主纠缠不变量衡量多部复张量的联合核所能达到的最小维数。原文考察最后一个子系统的维数变化时，主不变量可为正的范围和达到最大值的位置。",
+      "statement": "固定一组前置维数 $p$。记 $(p,t)$ 为在 $p$ 末尾添加正整数 $t$ 得到的维数组，记 $P$ 为 $p$ 各项之积。\n\n- 对每个满足 $p\\in\\{(2,2,2),(2,2,3),(2,2,4),(2,3,3)\\}$ 的四部族，作者猜想任意整数 $t\\ge 1$ 均满足\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 2\\le t\\le P-2 .\n  $$\n- 对每个满足 $p\\in\\{(2,2,2,2),(2,2,2,3)\\}$ 的五部族，作者猜想任意整数 $t\\ge 1$ 均满足\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 1\\le t\\le P-1 .\n  $$\n\n对这六个族中的每一个，作者还猜想当 $t=P/2$ 时，主不变量达到遍历所有正整数 $t$ 的最大值。六个乘积 $P$ 都是偶数。等价地，每个所列族的峰值断言是任意整数 $t\\ge 1$ 均满足 $N_{(p,t)}\\le N_{(p,P/2)}$。",
+      "title": "六个张量族的主纠缠不变量范围与峰值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-065833-634E-PrincipalEntanglementInvariantBoundsAndPeaksInSixFamilies",
+  "review_scope": {
+    "boundary_cases": "A last dimension of one is included for both arities. Outside each closed interval the implication forces zero. Natural-number division by two is exact for the six even products.",
+    "correspondence": {
+      "conclusion": "A nonzero value forces the designated inclusive interval and every positive last dimension has invariant at most the value at the midpoint.",
+      "correspondence": "The finite coordinate types encode fixed local bases. A row per site and ordered pair encodes the contraction equations. The six final instances give the exact prefixes and endpoint choices.",
+      "definitions": "Section Two C selects all singleton complements. The target assembles one linear map from their bilinear contractions and minimizes the complex kernel dimension over all states.",
+      "hypotheses": "The initial dimensions are exactly the six listed prefixes. The final dimension is any positive integer and all six prefix products are even.",
+      "reviewer": "site-review-ubLRa-2A5_nrfp2lH8kIhIC_zLOBG8x-iQ2yExzkv6o",
+      "scope": "The target combines the two explicit special-family conjectures. The range condition is one way and the peak comparison is weak. The target addresses the principal invariant at the stated level of precision.",
+      "source_statement": "The two conjectural passages on page fifteen of the first arXiv version specify nonzero ranges and peak locations for the families in Tables Six through Eleven."
+    },
+    "dependencies": "The fixed source supplies the coordinate model and complementary contractions. The conjectural general formula and the separate tripartite length disproof are unnecessary for the correspondence.",
+    "domains": "The six prefixes list positive natural dimensions. Tensor coefficients and kernel dimensions are taken over the complex numbers. The final dimension ranges through the positive natural numbers.",
+    "nonvacuity": "The range of kernel dimensions is nonempty. Each family has a positive midpoint in the quantified domain, and the domain also includes positive dimensions beyond each interval.",
+    "preparer": "site-publication-305d51e84ffd9ee295fe140f6d1319a8a942abff",
+    "reviewer": "site-review-ubLRa-2A5_nrfp2lH8kIhIC_zLOBG8x-iQ2yExzkv6o",
+    "source_sha256": "73d075c43612627d578181a7e05644d9aee58dd65c6fe28246800c23113db0db",
+    "target_digest": "f83b23d809036525a40a69e990999c9f3192555967a58ad98fee6095dec7b4fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roman V. Buniy",
+      "Robert P. Feger",
+      "Thomas W. Kephart"
+    ],
+    "locator": "Page fifteen, Section Three, subsection B, parts two and three. The four-partite and five-partite examples are in Tables Six through Eleven on pages fifteen and sixteen.",
+    "path": "README.md",
+    "prior_credit": "Buniy, Feger, and Kephart explicitly conjectured these bounds and peak locations in their four-partite and five-partite examples. The paper credits the underlying algebraic entanglement invariants to earlier work by Buniy and Kephart.",
+    "revision": "305d51e84ffd9ee295fe140f6d1319a8a942abff",
+    "sha256": "73d075c43612627d578181a7e05644d9aee58dd65c6fe28246800c23113db0db"
+  },
+  "source_digest": "73d075c43612627d578181a7e05644d9aee58dd65c6fe28246800c23113db0db",
+  "sources": {
+    "README.md": {
+      "sha256": "73d075c43612627d578181a7e05644d9aee58dd65c6fe28246800c23113db0db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let principalMinimum (dimensions : List ℕ) : ℕ :=\n    let Index := (i : Fin dimensions.length) → Fin (dimensions.get i)\n    let Row := Σ i : Fin dimensions.length, Fin (dimensions.get i) × Fin (dimensions.get i)\n    let principalNullity (state : Index → ℂ) : ℕ :=\n      let contraction : (Index → ℂ) →ₗ[ℂ] (Row → ℂ) :=\n        LinearMap.pi fun row : Row =>\n          Finset.sum (Finset.univ : Finset Index) fun x =>\n            if x row.1 = row.2.1 then\n              state x • (LinearMap.proj (Function.update x row.1 row.2.2) :\n                (Index → ℂ) →ₗ[ℂ] ℂ)\n            else 0\n      Module.finrank ℂ (LinearMap.ker contraction)\n    sInf (Set.range principalNullity)\n  let familyClaim (fixedDimensions : List ℕ) (lower cutoff : ℕ) : Prop :=\n    let product := fixedDimensions.prod\n    let principalValue (lastDim : ℕ) := principalMinimum (fixedDimensions ++ [lastDim])\n    (∀ lastDim : ℕ, 1 ≤ lastDim → principalValue lastDim ≠ 0 →\n      lower ≤ lastDim ∧ lastDim ≤ product - cutoff) ∧\n    (∀ lastDim : ℕ, 1 ≤ lastDim → principalValue lastDim ≤ principalValue (product / 2))\n  familyClaim [2, 2, 2] 2 2 ∧\n  familyClaim [2, 2, 3] 2 2 ∧\n  familyClaim [2, 2, 4] 2 2 ∧\n  familyClaim [2, 3, 3] 2 2 ∧\n  familyClaim [2, 2, 2, 2] 1 1 ∧\n  familyClaim [2, 2, 2, 3] 1 1\n",
+    "state": "preparing",
+    "target_digest": "f83b23d809036525a40a69e990999c9f3192555967a58ad98fee6095dec7b4fe"
+  },
+  "target_id": "proposition"
+}
