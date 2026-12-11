@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-065833-634E-PrincipalEntanglementInvariantBoundsAndPeaksInSixFamilies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a tuple $p$ of initial dimensions. Write $(p,t)$ for the tuple obtained by appending the positive integer $t$ and $P$ for the product of the entries of $p$.\n\n- For each of the four-partite families with $p\\in\\{(2,2,2),(2,2,3),(2,2,4),(2,3,3)\\}$, the authors conjecture that for every integer $t\\ge 1$,\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 2\\le t\\le P-2 .\n  $$\n- For each of the five-partite families with $p\\in\\{(2,2,2,2),(2,2,2,3)\\}$, the authors conjecture that for every integer $t\\ge 1$,\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 1\\le t\\le P-1 .\n  $$\n\nFor each of the six families, they also conjecture that the maximum over all positive integers $t$ is attained at $t=P/2$. All six products $P$ are even. Equivalently, the peak claim for each listed family is $N_{(p,t)}\\le N_{(p,P/2)}$ for every integer $t\\ge 1$.",
+          "title": "Bounds and peaks of the principal entanglement invariant in six tensor families",
+          "value": "This conjecture bounds the dimensions in which the principal joint kernel has positive minimum dimension and locates a peak as one subsystem dimension varies in each of six fixed families."
+        },
+        "zh": {
+          "statement": "固定一组前置维数 $p$。记 $(p,t)$ 为在 $p$ 末尾添加正整数 $t$ 得到的维数组，记 $P$ 为 $p$ 各项之积。\n\n- 对每个满足 $p\\in\\{(2,2,2),(2,2,3),(2,2,4),(2,3,3)\\}$ 的四部族，作者猜想任意整数 $t\\ge 1$ 均满足\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 2\\le t\\le P-2 .\n  $$\n- 对每个满足 $p\\in\\{(2,2,2,2),(2,2,2,3)\\}$ 的五部族，作者猜想任意整数 $t\\ge 1$ 均满足\n  $$\n  N_{(p,t)}\\ne 0\\ \\Longrightarrow\\ 1\\le t\\le P-1 .\n  $$\n\n对这六个族中的每一个，作者还猜想当 $t=P/2$ 时，主不变量达到遍历所有正整数 $t$ 的最大值。六个乘积 $P$ 都是偶数。等价地，每个所列族的峰值断言是任意整数 $t\\ge 1$ 均满足 $N_{(p,t)}\\le N_{(p,P/2)}$。",
+          "title": "六个张量族的主纠缠不变量范围与峰值",
+          "value": "对六个指定的张量族，本题在改变一个子系统维数时，限制主联合核最小维数为正的维数范围，并确定一个达到最大值的位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roman V. Buniy",
+          "Robert P. Feger",
+          "Thomas W. Kephart"
+        ],
+        "locator": "Page fifteen, Section Three, subsection B, parts two and three. The four-partite and five-partite examples are in Tables Six through Eleven on pages fifteen and sixteen.",
+        "path": "README.md",
+        "prior_credit": "Buniy, Feger, and Kephart explicitly conjectured these bounds and peak locations in their four-partite and five-partite examples. The paper credits the underlying algebraic entanglement invariants to earlier work by Buniy and Kephart.",
+        "revision": "305d51e84ffd9ee295fe140f6d1319a8a942abff",
+        "sha256": "73d075c43612627d578181a7e05644d9aee58dd65c6fe28246800c23113db0db"
+      },
+      "state": "preparing",
+      "target_digest": "f83b23d809036525a40a69e990999c9f3192555967a58ad98fee6095dec7b4fe"
+    }
+  }
 }
