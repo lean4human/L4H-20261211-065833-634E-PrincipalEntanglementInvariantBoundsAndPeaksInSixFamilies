@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A last dimension of one is admitted. Its size relative to the individual prefix entries is unrestricted.",
+      "clause": "family-parameters",
+      "conclusion": "The function principalValue evaluates the principal minimum at the full tuple formed by appending the variable last dimension.",
+      "definitions": "The product of the prefix entries is fixed within one family. List append adds just one last dimension.",
+      "dependencies": "This parameterization uses the natural-number list product, list append, and the principal minimum defined in the same target.",
+      "hypotheses": "The six final family instances supply the exact prefixes. Positivity of the last dimension guards each of the two conclusions.",
+      "nonvacuity": "Every supplied prefix is positive and admits both the last dimension one and its own positive midpoint.",
+      "quantifiers": "Each listed prefix is held fixed while the last dimension ranges through the positive natural numbers.",
+      "scope_and_credit": "The parameterization restates the two explicit conjectures on page fifteen by Buniy, Feger, and Kephart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A dimension of one gives a singleton index type and its one coordinate can be replaced by itself.",
+      "clause": "complex-tensor-coordinates",
+      "conclusion": "Shifting each paper index down by one gives a bijection to the Lean finite indices and preserves single-coordinate replacement.",
+      "definitions": "A dependent finite function indexes the product of local index sets. A tensor is a complex coefficient function on this product.",
+      "dependencies": "Equation one gives the fixed product basis over the complex numbers. Its coordinate model requires only the finite local indices.",
+      "hypotheses": "All local dimensions are positive because the prefixes have entries at least two and the varying last dimension is positive.",
+      "nonvacuity": "The coordinate index set is nonempty at every admissible tuple, and the coefficient functions include the zero function.",
+      "quantifiers": "For each full tuple, choose a local basis index at each site to index one complex tensor coefficient.",
+      "scope_and_credit": "Page four of the fixed preprint specifies the coordinates of an arbitrary element in the chosen tensor product basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the lone row for that site is retained. The zero first array gives the zero linear map.",
+      "clause": "principal-joint-kernel",
+      "conclusion": "The conditional sum selects coordinates with the first local value. It multiplies the first array coefficient by the second array coefficient at the updated index. The kernel imposes all row equations simultaneously.",
+      "definitions": "A row records the site and two local indices. Function update changes just that site when evaluating the second array.",
+      "dependencies": "Section Two C selects all singleton complements. The left-hand contractions in equations A Four through A Six specialize that construction to three sites.",
+      "hypotheses": "Both arrays have the same complex coordinate domain. For fixed first array the map is complex linear in the second array.",
+      "nonvacuity": "The row type has a nonempty block at each site of an admissible tuple. The zero second array satisfies all homogeneous equations.",
+      "quantifiers": "For every state, the joint kernel requires one equation for every site and every ordered pair of indices at that site.",
+      "scope_and_credit": "The preprint cites earlier algebraic invariants by Buniy and Kephart. This target uses the highest-order joint kernel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero array has the whole coordinate space as kernel, so including it cannot lower the minimum. The minimum is well defined regardless of class existence.",
+      "clause": "minimum-complex-nullity",
+      "conclusion": "The result is the minimum joint nullity at that tuple. Each member of a maximally entangled class attains it by definition.",
+      "definitions": "Module finrank over the complex numbers measures the kernel dimension. The natural-number infimum of its range is the least attainable value.",
+      "dependencies": "This uses finite-dimensional coordinates and the least-element property. Definition Two dot One relates this minimum to simultaneous minimization.",
+      "hypotheses": "The range is inhabited by the zero array and bounded below by zero because every nullity lies in the natural numbers.",
+      "nonvacuity": "Every nonempty subset of the natural numbers has a least element in the subset, and therefore at least one array attains the minimum.",
+      "quantifiers": "For each full dimension tuple, minimize over every complex array with the joint kernel built separately at that array.",
+      "scope_and_credit": "Pages five and eight distinguish the minimum for one invariant from simultaneous minimization. This proposition concerns the principal invariant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication forces zero at one and from the prefix product minus one onward. It allows either value at each included endpoint.",
+      "clause": "four-partite-range",
+      "conclusion": "A nonzero value implies both inclusive endpoints, from two through the prefix product minus two.",
+      "definitions": "The four prefix products are eight, twelve, sixteen, and eighteen. Each instance uses two for both the lower endpoint and the cutoff.",
+      "dependencies": "The joint-kernel minimum is evaluated at the appended dimension. All four products exceed two, so subtraction gives the ordinary upper endpoint.",
+      "hypotheses": "The last dimension is positive and the principal minimum is nonzero in the antecedent. Nonzero and positive are equivalent for this natural number.",
+      "nonvacuity": "The support interval is nonempty in each family and the positive domain includes excluded values on both sides.",
+      "quantifiers": "The statement quantifies every positive last dimension in each of the first four family instances.",
+      "scope_and_credit": "The opening paragraph on page fifteen is the four-partite conjecture. Tables Six through Nine identify the tuples included here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last dimension one can have a nonzero value. From the prefix product onward the implication forces zero.",
+      "clause": "five-partite-range",
+      "conclusion": "A nonzero value forces membership in the inclusive interval from one through the prefix product minus one.",
+      "definitions": "The two products are sixteen and twenty-four. The Lean instances use one for both the lower endpoint and the cutoff.",
+      "dependencies": "Natural-number subtraction gives the stated endpoint because both products exceed one. The invariant uses all five joint contraction blocks.",
+      "hypotheses": "Nonzero principal minimum is the antecedent within the positive last-dimension domain, so the lower endpoint repeats the domain condition.",
+      "nonvacuity": "Both families admit dimensions in the proposed range and also admit dimensions beyond the upper bound.",
+      "quantifiers": "The statement quantifies every positive last dimension in each of the two final five-partite instances.",
+      "scope_and_credit": "The paragraph after the five-partite class example on page fifteen states this conjecture. Tables Ten and Eleven identify its two families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The midpoint dimensions are four, six, eight, nine, eight, and twelve in order. The source branch for odd products has no listed instance.",
+      "clause": "global-midpoint-maximum",
+      "conclusion": "The value at the midpoint dominates every admissible value. The midpoint itself is admissible and therefore realizes the global maximum.",
+      "definitions": "The midpoint is the prefix product divided by two. All six products are even, so Lean natural-number division is exact.",
+      "dependencies": "Both original paragraphs give the peak position directly, so their statement can be formalized independently of the general formula in equation eight.",
+      "hypotheses": "The comparison assumes only positivity of the last dimension. It covers both zero and nonzero invariant values over the entire domain.",
+      "nonvacuity": "Each midpoint is positive and the weak inequality allows ties. Values outside the nonzero ranges still belong to the comparison domain.",
+      "quantifiers": "For each of the six prefixes, compare the value at every positive last dimension to the value at the fixed midpoint.",
+      "scope_and_credit": "Buniy, Feger, and Kephart made these peak conjectures. The finite tables provide examples, and Appendix B derives the peak condition from the conjectural general formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "52b7148db31ed2f35985a0048d2b08b172c79e32f5f8a329ba7955cb9033bee0",
+  "repository": "lean4human/L4H-20261211-065833-634E-PrincipalEntanglementInvariantBoundsAndPeaksInSixFamilies",
+  "reviewer_operation": "site-review-ubLRa-2A5_nrfp2lH8kIhIC_zLOBG8x-iQ2yExzkv6o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two conjectural passages on page fifteen were checked against the six tuples in Tables Six through Eleven. The coordinate model was checked against Section Two and the three complementary contractions in Appendix A. The target retains all six families, all positive final dimensions, the directions of both range implications, and a global midpoint maximum for each even product. The odd-product branch has no instance among the listed tuples. The general formula and tripartite length conjecture are separate claims.",
+  "source_digest": "73d075c43612627d578181a7e05644d9aee58dd65c6fe28246800c23113db0db",
+  "target_id": "proposition"
+}

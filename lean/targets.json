@@ -24,6 +24,30 @@
           "value": "对六个指定的张量族，本题在改变一个子系统维数时，限制主联合核最小维数为正的维数范围，并确定一个达到最大值的位置。"
         }
       },
+      "review": {
+        "boundary_cases": "A last dimension of one is included for both arities. Outside each closed interval the implication forces zero. Natural-number division by two is exact for the six even products.",
+        "correspondence": {
+          "conclusion": "A nonzero value forces the designated inclusive interval and every positive last dimension has invariant at most the value at the midpoint.",
+          "correspondence": "The finite coordinate types encode fixed local bases. A row per site and ordered pair encodes the contraction equations. The six final instances give the exact prefixes and endpoint choices.",
+          "definitions": "Section Two C selects all singleton complements. The target assembles one linear map from their bilinear contractions and minimizes the complex kernel dimension over all states.",
+          "hypotheses": "The initial dimensions are exactly the six listed prefixes. The final dimension is any positive integer and all six prefix products are even.",
+          "reviewer": "site-review-ubLRa-2A5_nrfp2lH8kIhIC_zLOBG8x-iQ2yExzkv6o",
+          "scope": "The target combines the two explicit special-family conjectures. The range condition is one way and the peak comparison is weak. The target addresses the principal invariant at the stated level of precision.",
+          "source_statement": "The two conjectural passages on page fifteen of the first arXiv version specify nonzero ranges and peak locations for the families in Tables Six through Eleven."
+        },
+        "dependencies": "The fixed source supplies the coordinate model and complementary contractions. The conjectural general formula and the separate tripartite length disproof are unnecessary for the correspondence.",
+        "domains": "The six prefixes list positive natural dimensions. Tensor coefficients and kernel dimensions are taken over the complex numbers. The final dimension ranges through the positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "53faa558b15a558553be0f4ce225c4164408c51994d9f896c1ec49faba928bb4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "52b7148db31ed2f35985a0048d2b08b172c79e32f5f8a329ba7955cb9033bee0"
+        },
+        "nonvacuity": "The range of kernel dimensions is nonempty. Each family has a positive midpoint in the quantified domain, and the domain also includes positive dimensions beyond each interval.",
+        "preparer": "site-publication-305d51e84ffd9ee295fe140f6d1319a8a942abff",
+        "reviewer": "site-review-ubLRa-2A5_nrfp2lH8kIhIC_zLOBG8x-iQ2yExzkv6o",
+        "source_sha256": "73d075c43612627d578181a7e05644d9aee58dd65c6fe28246800c23113db0db",
+        "target_digest": "f83b23d809036525a40a69e990999c9f3192555967a58ad98fee6095dec7b4fe"
+      },
       "source": {
         "authors": [
           "Roman V. Buniy",
@@ -36,7 +60,7 @@
         "revision": "305d51e84ffd9ee295fe140f6d1319a8a942abff",
         "sha256": "73d075c43612627d578181a7e05644d9aee58dd65c6fe28246800c23113db0db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f83b23d809036525a40a69e990999c9f3192555967a58ad98fee6095dec7b4fe"
     }
   }
