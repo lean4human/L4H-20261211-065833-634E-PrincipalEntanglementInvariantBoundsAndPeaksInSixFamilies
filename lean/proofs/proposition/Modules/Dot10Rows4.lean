@@ -1,4 +1,5 @@
 import Dot2223t10Data
+import Dot10Rows3
 
 namespace PrincipalNullity.FiniteChecks
 

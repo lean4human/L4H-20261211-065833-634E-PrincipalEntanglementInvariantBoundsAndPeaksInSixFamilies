@@ -1,4 +1,5 @@
 import Dot2223t11Matrices
+import Dot10Rows6
 
 namespace PrincipalNullity.FiniteChecks
 
